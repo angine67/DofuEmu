@@ -10,7 +10,10 @@ export default defineConfig({
       fileName: () => 'index.cjs'
     },
     rollupOptions: {
-      external: (id) => id === 'electron' || id.startsWith('electron/') || !id.startsWith('.') && !id.startsWith('/') && !id.startsWith('@dofemu/')
+      external: (id) =>
+        id === 'electron' ||
+        id.startsWith('electron/') ||
+        (!id.startsWith('.') && !path.isAbsolute(id) && !id.startsWith('@dofemu/'))
     },
     minify: false,
     emptyOutDir: true
